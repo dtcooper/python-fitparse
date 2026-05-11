@@ -1,12 +1,11 @@
-from distutils.core import setup
+from setuptools import setup
 import sys
 
 import fitparse
 
 
-requires = None
-if sys.version_info < (3, 6):
-    sys.exit("Python 3.6+ is required.")
+if sys.version_info < (3, 9):
+    sys.exit("Python 3.9+ is required.")
 
 
 setup(
@@ -19,5 +18,18 @@ setup(
     license=open('LICENSE').read(),
     packages=['fitparse'],
     scripts=['scripts/fitdump'],  # Don't include generate_profile.py
-    install_requires=requires,
+    python_requires='>=3.9',
+    install_requires=[],
+    classifiers=[
+        'Development Status :: 5 - Production/Stable',
+        'Intended Audience :: Developers',
+        'License :: OSI Approved :: MIT License',
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Topic :: Scientific/Engineering',
+    ],
 )
