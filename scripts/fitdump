@@ -7,6 +7,7 @@ import itertools
 import json
 import os.path
 import types
+from xml.sax.saxutils import escape
 
 import fitparse
 
@@ -87,6 +88,8 @@ def generate_gpx(records, filename=None):
     GPX_TIME_FMT = "%Y-%m-%dT%H:%M:%SZ"  # ISO 8601 format
 
     records = iter(records)
+    if filename:
+        filename = escape(filename)
 
     # header + open tags
     yield '<?xml version="1.0"?>\n'
