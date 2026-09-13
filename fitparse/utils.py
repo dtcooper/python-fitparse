@@ -1,8 +1,7 @@
 import io
+import os
 import re
 from collections.abc import Iterable
-
-from pathlib import PurePath
 
 
 class FitParseError(ValueError):
@@ -48,13 +47,9 @@ def fileish_open(fileish, mode):
     if hasattr(fileish, attr) and hasattr(fileish, 'seek'):
         # BytesIO-like object
         return fileish
-    elif isinstance(fileish, str):
+    elif isinstance(fileish, (str, os.PathLike)):
         # file path
         return open(fileish, mode)
-
-    # pathlib obj
-    if isinstance(fileish, PurePath):
-        return fileish.open(mode)
 
     # file contents
     return io.BytesIO(fileish)
