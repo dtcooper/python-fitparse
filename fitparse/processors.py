@@ -59,9 +59,10 @@ class FitFileDataProcessor:
 
     def _run_processor(self, processor_name, data):
         try:
-            getattr(self, processor_name)(data)
+            processor = getattr(self, processor_name)
         except AttributeError:
-            pass
+            return
+        processor(data)
 
     def process_type_bool(self, field_data):
         if field_data.value is not None:
