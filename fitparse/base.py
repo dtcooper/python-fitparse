@@ -574,6 +574,8 @@ class CacheMixin:
         return list(self.get_messages())
 
     def parse(self):
+        if self._complete:
+            return
         while self._parse_message():
             pass
 

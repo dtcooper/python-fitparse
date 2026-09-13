@@ -74,6 +74,23 @@ def testfile(filename):
 
 
 class FitFileTestCase(unittest.TestCase):
+    def test_parse_can_be_called_after_parsing_completes(self):
+        fit_file = FitFile(testfile('activity-settings.fit'))
+
+        fit_file.parse()
+        messages = fit_file.messages
+        fit_file.parse()
+
+        self.assertEqual(messages, fit_file.messages)
+
+    def test_parse_can_be_called_after_messages_property_completes_parsing(self):
+        fit_file = FitFile(testfile('activity-settings.fit'))
+
+        messages = fit_file.messages
+        fit_file.parse()
+
+        self.assertEqual(messages, fit_file.messages)
+
 
     def test_basic_file_with_one_record(self, endian='<'):
         f = FitFile(generate_fitfile(endian=endian))
