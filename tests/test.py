@@ -2,6 +2,7 @@
 
 import csv
 import datetime
+import io
 import os
 from struct import pack
 import warnings
@@ -74,6 +75,12 @@ def testfile(filename):
 
 
 class FitFileTestCase(unittest.TestCase):
+    def test_rejects_header_shorter_than_fit_minimum(self):
+        header = bytes([11, 16, 0, 0, 0, 0, 0, 0]) + b'.FIT'
+
+        with self.assertRaises(FitHeaderError):
+            FitFile(io.BytesIO(header), check_crc=False)
+
 
     def test_basic_file_with_one_record(self, endian='<'):
         f = FitFile(generate_fitfile(endian=endian))
