@@ -59,7 +59,7 @@ def parse_args(args=None):
 
     options.verbose = options.verbose >= 1
     options.with_defs = (options.type == "readable" and options.verbose)
-    options.as_dict = (options.type != "readable" and options.verbose)
+    options.as_dict = (options.type == "json" and options.verbose)
 
     return options
 
