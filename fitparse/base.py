@@ -296,7 +296,8 @@ class FitFileDecoder(DeveloperDataMixin):
             if (field_size % base_type.size) != 0:
                 warnings.warn(
                     "Invalid field size %d for field '%s' of type '%s' (expected a multiple of %d); falling back to byte encoding." % (
-                    field_size, field.name, base_type.name, base_type.size)
+                    field_size, field.name if field else 'unknown_%d' % field_def_num,
+                    base_type.name, base_type.size)
                 )
                 base_type = BASE_TYPE_BYTE
 
