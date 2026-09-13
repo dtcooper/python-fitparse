@@ -160,7 +160,7 @@ class FieldData(RecordBase):
     __slots__ = ('field_def', 'field', 'parent_field', 'value', 'raw_value', 'units')
 
     def __init__(self, *args, **kwargs):
-        super().__init__(self, *args, **kwargs)
+        super().__init__(*args, **kwargs)
         if not self.units and self.field:
             # Default to units on field, otherwise None.
             # NOTE:Not a property since you may want to override this in a data processor
