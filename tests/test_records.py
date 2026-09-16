@@ -1,10 +1,20 @@
 #!/usr/bin/env python
 
-from fitparse.records import Crc
+from fitparse.records import Crc, FieldData
 
 import unittest
 
 class RecordsTestCase(unittest.TestCase):
+    def test_field_data_accepts_positional_values(self):
+        field_data = FieldData("definition", "field", "parent", "value", "raw", "units")
+
+        self.assertEqual("definition", field_data.field_def)
+        self.assertEqual("field", field_data.field)
+        self.assertEqual("parent", field_data.parent_field)
+        self.assertEqual("value", field_data.value)
+        self.assertEqual("raw", field_data.raw_value)
+        self.assertEqual("units", field_data.units)
+
     def test_crc(self):
         crc = Crc()
         self.assertEqual(0, crc.value)
