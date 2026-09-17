@@ -49,6 +49,8 @@ class DeveloperDataMixin:
             )
             self._append_dev_data_id(dev_data_index)
 
+        if name is None:
+            name = "unnamed_dev_field_%s" % field_def_num
         self.dev_types[dev_data_index]["fields"][field_def_num] = DevField(
             dev_data_index=dev_data_index,
             def_num=field_def_num,

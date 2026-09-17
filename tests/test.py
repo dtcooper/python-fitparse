@@ -2,6 +2,7 @@
 
 import csv
 import datetime
+import io
 import os
 from struct import pack
 import warnings
@@ -74,6 +75,17 @@ def testfile(filename):
 
 
 class FitFileTestCase(unittest.TestCase):
+    def test_tolerant_missing_developer_field_can_be_iterated(self):
+        definition = b'\x60\x00\x00' + pack('<HB', 0, 1) + bytes([0, 1, 0, 1, 0, 1, 0])
+        data = bytes([0, 4, 7])
+        header = pack('<2BHI4s', 14, 16, 152, len(definition + data), b'.FIT') + b'\x00\x00'
+
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            message = FitFile(io.BytesIO(header + definition + data), check_crc=False,
+                              check_developer_data=False).messages[0]
+        self.assertEqual(2, len(list(message)))
+
 
     def test_basic_file_with_one_record(self, endian='<'):
         f = FitFile(generate_fitfile(endian=endian))
