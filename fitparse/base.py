@@ -76,12 +76,15 @@ class DeveloperDataMixin:
             self._append_dev_data_id(dev_data_index)
 
         fields = self.dev_types[int(dev_data_index)]['fields']
+        base_type = BASE_TYPES.get(base_type_id)
+        if base_type is None:
+            raise FitParseError("Unknown developer field base type: %s" % base_type_id)
 
         # Note that nothing in the spec says overwriting an existing field is invalid
         fields[field_def_num] = DevField(
             dev_data_index=dev_data_index,
             def_num=field_def_num,
-            type=BASE_TYPES[base_type_id],
+            type=base_type,
             name=field_name,
             units=units,
             native_field_num=native_field_num

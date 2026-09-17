@@ -74,6 +74,17 @@ def testfile(filename):
 
 
 class FitFileTestCase(unittest.TestCase):
+    def test_invalid_developer_base_type_raises_parse_error(self):
+        fit_data = generate_messages(
+            mesg_num=207, local_mesg_num=1, field_defs=[(3, 'uint8')], data=[[0]],
+        ) + generate_messages(
+            mesg_num=206, local_mesg_num=2,
+            field_defs=[(0, 'uint8'), (1, 'uint8'), (2, 'uint8')], data=[[0, 1, 255]],
+        )
+
+        with self.assertRaises(FitParseError):
+            FitFile(generate_fitfile(fit_data)).parse()
+
 
     def test_basic_file_with_one_record(self, endian='<'):
         f = FitFile(generate_fitfile(endian=endian))
