@@ -6,6 +6,7 @@ import tempfile
 
 from pathlib import Path
 
+from fitparse import FitFile
 from fitparse.utils import fileish_open, is_iterable
 
 import unittest
@@ -16,6 +17,15 @@ def testfile(filename):
 
 
 class UtilsTestCase(unittest.TestCase):
+    def test_fitfile_supports_os_pathlike(self):
+        class FilePath:
+            def __fspath__(self):
+                return testfile('nametest.FIT')
+
+        fit_file = FitFile(FilePath())
+        fit_file.parse()
+
+        self.assertTrue(fit_file.messages)
 
     def test_fileish_open_read(self):
         """Test the constructor does the right thing when given different types
