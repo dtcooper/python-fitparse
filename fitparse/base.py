@@ -582,7 +582,8 @@ class DataProcessorMixin:
     """Add data processing to the FitFileDecoder"""
 
     def __init__(self, *args, **kwargs):
-        self._processor = kwargs.pop("data_processor", None) or FitFileDataProcessor()
+        processor = kwargs.pop("data_processor", None)
+        self._processor = FitFileDataProcessor() if processor is None else processor
         super().__init__(*args, **kwargs)
 
     def _parse_data_message(self, header):

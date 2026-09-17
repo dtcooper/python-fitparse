@@ -7,7 +7,7 @@ from struct import pack
 import warnings
 
 from fitparse import FitFile
-from fitparse.processors import UTC_REFERENCE, StandardUnitsDataProcessor
+from fitparse.processors import FitFileDataProcessor, UTC_REFERENCE, StandardUnitsDataProcessor
 from fitparse.records import BASE_TYPES, Crc
 from fitparse.utils import FitEOFError, FitCRCError, FitHeaderError, FitParseError
 
@@ -74,6 +74,22 @@ def testfile(filename):
 
 
 class FitFileTestCase(unittest.TestCase):
+    def test_uses_falsey_custom_data_processor(self):
+        class FalseyProcessor(FitFileDataProcessor):
+            def __init__(self):
+                self.called = False
+
+            def __bool__(self):
+                return False
+
+            def run_message_processor(self, data_message):
+                self.called = True
+
+        processor = FalseyProcessor()
+        FitFile(testfile('activity-settings.fit'), data_processor=processor).parse()
+
+        self.assertTrue(processor.called)
+
 
     def test_basic_file_with_one_record(self, endian='<'):
         f = FitFile(generate_fitfile(endian=endian))
