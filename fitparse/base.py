@@ -209,6 +209,8 @@ class FitFileDecoder(DeveloperDataMixin):
 
         # Larger fields are explicitly little endian from SDK
         header_size, protocol_ver_enc, profile_ver_enc, data_size = self._read_struct('2BHI4x', data=header_data)
+        if header_size < 12:
+            raise FitHeaderError('Irregular File Header Size')
 
         # Decode the same way the SDK does
         self.protocol_version = float("%d.%d" % (protocol_ver_enc >> 4, protocol_ver_enc & ((1 << 4) - 1)))
