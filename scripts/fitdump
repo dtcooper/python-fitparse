@@ -145,9 +145,9 @@ def generate_gpx(records, filename=None):
                 trkpt["speed"] = field_data.value / 3.6
 
         # Add trackpoint
-        if "lat" in trkpt and "lon" in trkpt:
+        if trkpt.get("lat") is not None and trkpt.get("lon") is not None:
             yield '   <trkpt lat="{lat}" lon="{lon}">\n'.format(**trkpt)
-            if "ele" in trkpt:
+            if trkpt.get("ele") is not None:
                 yield '    <ele>{ele}</ele>\n'.format(**trkpt)
             if "time" in trkpt:
                 yield '    <time>{time}</time>\n'.format(**trkpt)
